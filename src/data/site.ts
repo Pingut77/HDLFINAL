@@ -1,5 +1,5 @@
 // Toutes les informations de l'entreprise et les textes du site sont ici.
-// Contenu repris du site hygienedelourq.netlify.app.
+// Contenu repris du site hygienedelourq.bolt.host.
 
 export const site = {
   name: "Hygiène de l'Ourcq & Fils",
@@ -10,7 +10,7 @@ export const site = {
   years: '35',
   director: 'Julian Gadi',
   takeoverMonth: 'septembre',
-  url: 'https://hygienedelourcq.netlify.app',
+  url: 'https://hygienedelourcq.bolt.host',
   qrCodePath: '/img/qr-site.svg',
   instagramHref: 'https://www.instagram.com/hygienedelourcq.fils?hvrq=OXJtZHNwaXlvdWw2',
   siret: '108 856 626 00016',
