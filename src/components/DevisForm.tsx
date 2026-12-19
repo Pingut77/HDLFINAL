@@ -12,20 +12,25 @@ export function DevisForm() {
   async function submit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault()
     if (submitting.current) return
-    const body = new URLSearchParams()
-    new FormData(event.currentTarget).forEach((value, key) =>
-      body.append(key, String(value)),
-    )
+    const payload: Record<string, string> = {
+      'access_key': devisForm.accessKey,
+      subject: "Nouvelle demande de devis — Hygiène de l'Ourcq",
+      'from_name': "Site Hygiène de l'Ourcq",
+    }
+    new FormData(event.currentTarget).forEach((value, key) => {
+      if (key !== 'subject' && key !== 'bot-field') payload[key] = String(value)
+    })
     submitting.current = true
     setStatus('pending')
     try {
       const response = await fetch(devisForm.endpoint, {
         method: 'POST',
-        headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-        body: body.toString(),
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(payload),
         signal: AbortSignal.timeout(15000),
       })
-      if (!response.ok || /\bdata-netlify\s*=/i.test(await response.text()))
+      const result: unknown = await response.json().catch(() => null)
+      if (!response.ok || (typeof result === 'object' && result !== null && 'success' in result && (result as { success?: boolean }).success === false))
         throw new Error('not accepted')
       setStatus('success')
       formRef.current?.reset()
@@ -68,21 +73,11 @@ export function DevisForm() {
   return (
     <form
       ref={formRef}
-      name={devisForm.name}
       method="POST"
-      action={devisForm.endpoint}
-      data-netlify="true"
-      netlify-honeypot="bot-field"
       onSubmit={submit}
       aria-busy={status === 'pending'}
       className="rounded-3xl bg-white p-6 text-ink shadow-2xl sm:p-8"
     >
-      <input type="hidden" name="form-name" value={devisForm.name} />
-      <input
-        type="hidden"
-        name="subject"
-        value="Nouvelle demande de devis — Hygiène de l'Ourcq"
-      />
       <p hidden>
         <label>
           Ne pas remplir

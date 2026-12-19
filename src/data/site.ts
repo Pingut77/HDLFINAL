@@ -396,5 +396,6 @@ export const problemTypes = [
 
 export const devisForm = {
   name: 'devis',
-  endpoint: '/__forms.html',
+  accessKey: '983abd44-768b-4a6c-a6e7-70718f2b85f6',
+  endpoint: 'https://api.web3forms.com/submit',
 }
